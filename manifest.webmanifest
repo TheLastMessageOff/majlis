@@ -1,0 +1,28 @@
+{
+  "name": "Majlis · Islamic family games",
+  "short_name": "Majlis",
+  "description": "Islamic games for the whole family: The Imposter, Next Verse, Who Am I?, Quiz Night and 30 days of Ramadan.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0b07",
+  "theme_color": "#0e0b07",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

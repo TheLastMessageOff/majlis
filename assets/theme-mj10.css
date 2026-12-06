@@ -1,0 +1,74 @@
+/* Majlis 1.0 — The Last Message style (warm black + gold, like Seerah Timeline and the launcher) */
+@font-face{font-family:Lora;font-weight:400;font-display:swap;src:url(./fonts/lora-latin-400-normal.woff2)format("woff2")}
+@font-face{font-family:Lora;font-weight:600;font-display:swap;src:url(./fonts/lora-latin-600-normal.woff2)format("woff2")}
+@font-face{font-family:Lora;font-weight:700;font-display:swap;src:url(./fonts/lora-latin-700-normal.woff2)format("woff2")}
+@font-face{font-family:Lora;font-style:italic;font-weight:600;font-display:swap;src:url(./fonts/lora-latin-600-italic.woff2)format("woff2")}
+:root{--bg:#0e0b07;--bg2:#17110a;--card:#17130c;--card2:#1f190f;--line:#2e281c;--gold:#e0b85c;--gold2:#f3d38c;--text:#f1ebdd;--muted:#bdb4a2;--good:#8fc3a3;--bad:#e5675a;--radius:16px;--display:"Lora","Amiri",Georgia,serif}
+body{background:radial-gradient(1100px 600px at 85% -10%,#e0b85c1f,transparent 60%),linear-gradient(180deg,#140f09,var(--bg) 55%);background-attachment:fixed}
+body:before{opacity:.045}
+.bar{background:linear-gradient(#0e0b07f2,#0e0b07c7);border-bottom:1px solid var(--line)}
+.logo{color:var(--gold2);font-weight:700}
+.logo-star{width:30px;height:30px;flex:none;display:inline-block;background:url(./mark.svg) center/contain no-repeat;animation:none;font-size:0;color:transparent}
+.logo-star>*{display:none}
+.foot .logo-star{width:20px;height:20px}
+.icon-btn,.lang-switch{background:var(--card);border-color:var(--line)}
+.lang-switch button.on{background:var(--gold);color:#1b1405}
+/* hero: a real majlis from the game */
+.hero{border:1px solid #e0b85c40;background:linear-gradient(90deg,#0e0b07f2 0%,#0e0b07cc 45%,#0e0b0733 100%),url(./img/hero.webp) center 40%/cover;border-radius:20px;box-shadow:0 20px 50px #0007}
+html[dir=rtl] .hero{background:linear-gradient(270deg,#0e0b07f2 0%,#0e0b07cc 45%,#0e0b0733 100%),url(./img/hero.webp) center 40%/cover}
+.hero-pattern{display:none}
+.hero h1{font-weight:700;letter-spacing:-.015em}
+.hero p{color:#e6dcc6}
+.beta-pill{background:#e0b85c1f;border-color:#e0b85c55}
+.ram-banner{background:linear-gradient(90deg,#0e0b07f0,#0e0b07b3 60%,#0e0b0759),url(./img/ramadan.webp) center/cover;border:1px solid #e0b85c59;border-radius:16px}
+html[dir=rtl] .ram-banner{background:linear-gradient(270deg,#0e0b07f0,#0e0b07b3 60%,#0e0b0759),url(./img/ramadan.webp) center/cover}
+/* section headers become image banners like Seerah Timeline */
+.grp>.sec{position:relative;overflow:hidden;border-radius:14px;padding:22px 18px;margin:18px 0 4px;border:1px solid var(--line);color:var(--gold2);background:linear-gradient(90deg,#0e0b07f2 10%,#0e0b0799 60%,#0e0b0726),var(--sec-img) center/cover}
+html[dir=rtl] .grp>.sec{background:linear-gradient(270deg,#0e0b07f2 10%,#0e0b0799 60%,#0e0b0726),var(--sec-img) center/cover}
+.grp-party{--sec-img:url(./img/party.webp)}
+.grp-premium{--sec-img:url(./img/premium.webp)}
+.grp-quran{--sec-img:url(./img/quran.webp)}
+.grp-quiz{--sec-img:url(./img/quiz.webp)}
+/* game cards: one family, gold line icons */
+.game{--accent:var(--gold)!important;background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .15s,transform .15s,background .15s}
+.game:before{background:radial-gradient(220px 110px at 0% 0%,#e0b85c14,transparent 70%)}
+.game:hover{border-color:#e0b85c80;background:var(--card2)}
+.game-icon{background:#e0b85c12 center/30px no-repeat;border:1px solid #e0b85c4d;border-radius:12px;font-size:0;color:transparent}
+.game-txt b{font-family:var(--display);font-weight:700;font-size:17.5px}
+html[dir=rtl] .game-txt b{font-family:var(--ar-display)}
+.game-players{color:#d9c79e}
+.prem-card,.support-card{background:linear-gradient(120deg,#e0b85c26,#e0b85c08);border-color:#e0b85c80;border-radius:18px}
+/* game screens */
+.game-hero{--accent:var(--gold)!important;background:linear-gradient(120deg,#e0b85c1f,#ffffff05);border-color:#e0b85c4d;border-radius:14px}
+.hero-emoji,.cat-icon,.moon{filter:grayscale(1) sepia(1) saturate(2.4) hue-rotate(-6deg) brightness(1.08)}
+.panel,.cat-tile,.chip{background:var(--card);border-color:var(--line)}
+.chip.on,.cat-tile.on{background:#e0b85c26;border-color:var(--gold)}
+.btn-soft{background:var(--card2);border-color:var(--line)}
+.btn-ghost{border-color:#e0b85c55}
+.sticky-cta{background:linear-gradient(0deg,var(--bg) 55%,transparent)}
+/* desktop: a real PC layout */
+@media (width>=1024px){
+ .app{max-width:1180px}
+ .content{padding:28px 40px 120px}
+ .bar{padding-inline:40px}
+ .hero{min-height:360px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+ .games{grid-template-columns:repeat(3,1fr);gap:14px}
+ .game{padding:20px}
+ .grp>.sec{padding:34px 26px;font-size:28px}
+ .sticky-cta{width:min(1180px,100%)}
+}
+@media (560px<=width<1024px){.app{max-width:900px}}
+.game[data-g=imposter] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M4%2021c0-4.4%203.6-7%208-7s8%202.6%208%207%22/%3E%3Cpath%20d%3D%22M8.2%207.6h7.6%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%228.4%22%20r%3D%22.9%22%20fill%3D%22%23e0b85c%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%228.4%22%20r%3D%22.9%22%20fill%3D%22%23e0b85c%22/%3E%3C/svg%3E")}
+.game[data-g=mime] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%204h14v6a7%207%200%200%201-14%200z%22/%3E%3Cpath%20d%3D%22M8.5%208.5h2M13.5%208.5h2%22/%3E%3Cpath%20d%3D%22M9%2013c1.6%201.4%204.4%201.4%206%200%22/%3E%3C/svg%3E")}
+.game[data-g=who] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M9.5%209.3a2.6%202.6%200%201%201%203.6%202.4c-.7.3-1.1.9-1.1%201.6v.7%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2217%22%20r%3D%22.9%22%20fill%3D%22%23e0b85c%22/%3E%3C/svg%3E")}
+.game[data-g=taboo] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%205h16v10H9l-5%204z%22/%3E%3Cpath%20d%3D%22M7%207.5l10%205M17%207.5l-10%205%22/%3E%3C/svg%3E")}
+.game[data-g=timeline] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h18%22/%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2212%22%20r%3D%222%22%20fill%3D%22%23e0b85c%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2212%22%20r%3D%222%22/%3E%3Cpath%20d%3D%22M6%208V5M12%2016v3M18%208V5%22/%3E%3C/svg%3E")}
+.game[data-g=next] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206c-2-1.5-5-2-8-1.5v13c3-.5%206%200%208%201.5%202-1.5%205-2%208-1.5v-13c-3-.5-6%200-8%201.5z%22/%3E%3Cpath%20d%3D%22M12%206v13%22/%3E%3C/svg%3E")}
+.game[data-g=complete] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%208h4a2%202%200%201%201%204%200h4v4a2%202%200%201%201%200%204v4H4z%22/%3E%3C/svg%3E")}
+.game[data-g=surah] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M15%2015l5.5%205.5%22/%3E%3C/svg%3E")}
+.game[data-g=quiz] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%204h10v5a5%205%200%200%201-10%200z%22/%3E%3Cpath%20d%3D%22M7%206H4a3%203%200%200%200%203%204M17%206h3a3%203%200%200%201-3%204%22/%3E%3Cpath%20d%3D%22M12%2014v4M8%2020h8%22/%3E%3C/svg%3E")}
+.game[data-g=tf] .game-icon{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23e0b85c%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%204v16M6%2020h12M4%208h16%22/%3E%3Cpath%20d%3D%22M6%208l-3%206a3%203%200%200%200%206%200zM18%208l-3%206a3%203%200%200%200%206%200z%22/%3E%3C/svg%3E")}.ram-hero{background:linear-gradient(180deg,#0e0b07b3,#0e0b07f2),url(./img/ramadan.webp) center/cover;border-color:#e0b85c59;border-radius:18px}
+.pw-hero{background:linear-gradient(180deg,#0e0b07a6,#0e0b07f2 70%),url(./img/premium.webp) center/cover;border-color:#e0b85c59;border-radius:18px}
+.pw-star{width:64px;height:64px;background:url(./mark.svg) center/contain no-repeat;animation:none;font-size:0;color:transparent}
+.pw-star>*{display:none}
+.day{background:var(--card);border-color:var(--line);border-radius:12px}
